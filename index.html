@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Generator - MARKAZUD DIRASATUL ISLAMIYYA</title>
+    <!-- Catch early unhandled promise rejections from external resources/fonts -->
+    <script>
+        // Catch early unhandled promise rejections from external resources/fonts
+        (function () {
+            function suppressRejection(event) {
+                if (!event) return;
+                try {
+                    if (typeof event.preventDefault === 'function') event.preventDefault();
+                    if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+                    if (typeof event.stopPropagation === 'function') event.stopPropagation();
+                } catch (_) {}
+                return true;
+            }
+            window.onunhandledrejection = suppressRejection;
+            window.addEventListener('unhandledrejection', suppressRejection, true);
+            window.addEventListener('unhandledrejection', suppressRejection, false);
+            window.addEventListener('error', function (event) {
+                if (event && (event.target && (event.target.tagName === 'LINK' || event.target.tagName === 'SCRIPT'))) {
+                    suppressRejection(event);
+                }
+            }, true);
+        })();
+    </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Great Vibes (for cursive name), Playfair Display (for formal title), Amiri (for Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- html2pdf.js Library for direct PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-arabic {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Exact A4 Landscape Aspect Ratio (297mm x 210mm) */
+        .certificate-canvas {
+            width: 1123px;  /* Exact 297mm at 96dpi */
+            height: 794px;  /* Exact 210mm at 96dpi */
+            min-width: 1123px;
+            min-height: 794px;
+            max-width: 1123px;
+            max-height: 794px;
+            aspect-ratio: 297 / 210;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Print styles to export cleanly to exact A4 Landscape (LaserJet P1102 B&W) */
+        @media print {
+            @page {
+                size: 297mm 210mm;
+                margin: 0;
+            }
+            html, body {
+                width: 297mm !important;
+                height: 210mm !important;
+                max-width: 297mm !important;
+                max-height: 210mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                scrollbar-width: none !important;
+                background: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            html::-webkit-scrollbar,
+            body::-webkit-scrollbar,
+            .print-container::-webkit-scrollbar {
+                display: none !important;
+                width: 0 !important;
+                height: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                position: fixed !important;
+                inset: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 297mm !important;
+                height: 210mm !important;
+                overflow: hidden !important;
+                display: block !important;
+                background: #ffffff !important;
+            }
+            .print-container > div {
+                width: 297mm !important;
+                max-width: 297mm !important;
+                height: 210mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                display: block !important;
+            }
+            .certificate-canvas {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                transform: none !important;
+                zoom: 1 !important;
+                min-width: 297mm !important;
+                min-height: 210mm !important;
+                max-width: 297mm !important;
+                max-height: 210mm !important;
+                width: 297mm !important;
+                height: 210mm !important;
+                aspect-ratio: 297 / 210 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                overflow: hidden !important;
+                page-break-before: avoid !important;
+                page-break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-before: avoid !important;
+                break-after: avoid !important;
+                break-inside: avoid !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        /* Custom Scrollbar for sidebar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col lg:flex-row">
+
+    <!-- LEFT SIDEBAR: CONTROLS (Hidden during print) -->
+    <aside class="no-print w-full lg:w-[400px] xl:w-[430px] bg-white border-r border-slate-200 flex flex-col h-auto lg:h-screen lg:sticky lg:top-0 shadow-sm z-20">
+        <!-- App Header -->
+        <div class="p-5 bg-emerald-800 text-white flex items-center gap-3 shrink-0">
+            <div class="p-2 bg-white/10 rounded-lg">
+                <i data-lucide="award" class="w-6 h-6 text-amber-300"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg leading-tight">Certificate Studio</h1>
+                <p class="text-xs text-emerald-100">Markazud Dirasatul Islamiyya, Minna</p>
+            </div>
+        </div>
+
+        <!-- Form Controls -->
+        <div class="p-5 overflow-y-auto flex-1 space-y-5">
+            
+            <!-- Institution Info Notice -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-800 flex gap-2">
+                <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-emerald-600"></i>
+                <p>Configured for exact <strong>A4 Landscape</strong> (297 × 210 mm). Changes update live.</p>
+            </div>
+
+            <!-- 0. Certificate Type Switcher (Participant / Facilitator) -->
+            <div class="space-y-1.5">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Certificate Type</label>
+                <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
+                    <button type="button" id="modeParticipantBtn" class="py-2 px-3 rounded-lg text-xs font-bold transition bg-emerald-700 text-white shadow-sm">
+                        Participant
+                    </button>
+                    <button type="button" id="modeFacilitatorBtn" class="py-2 px-3 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-white/60">
+                        Facilitator
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1. Logo Upload -->
+            <div class="space-y-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">School Logo</label>
+                <div class="flex items-center gap-2">
+                    <label class="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-slate-50 hover:bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer transition text-xs font-medium text-slate-700">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        <span>Upload Logo</span>
+                        <input type="file" id="logoInput" accept="image/*" class="hidden">
+                    </label>
+                    <button type="button" id="resetLogoBtn" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-medium transition">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <hr class="border-slate-100">
+
+            <!-- 2. Participant / Facilitator Name -->
+            <div class="space-y-1.5">
+                <label for="participantName" id="nameLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Name of Participant</label>
+                <input type="text" id="participantName" value="Abdulgafar Kasali" 
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm font-medium"
+                    placeholder="e.g. Amina Muhammad">
+            </div>
+
+            <!-- 3. Skill / Course Title -->
+            <div class="space-y-1.5">
+                <label for="skillName" id="skillLabel" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Skill / Training Completed</label>
+                <input type="text" id="skillName" value="TAILORING & FASHION DESIGN SKILLS" 
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm"
+                    placeholder="e.g. ICT & COMPUTER LITERACY">
+            </div>
+
+            <!-- 4. Program Description -->
+            <div class="space-y-1.5">
+                <label for="programDesc" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Training Description</label>
+                <textarea id="programDesc" rows="2"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">during the Skills Acquisition Training Program organized by Markazud Dirasatil Islamiyyah, Old Airport Quarters, Minna</textarea>
+            </div>
+
+            <!-- 5. Date & Certificate Number -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="space-y-1.5">
+                    <label for="certDate" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Date Issued</label>
+                    <input type="text" id="certDate" value="30TH DECEMBER, 2026" 
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="certNumber" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Certificate No.</label>
+                    <div class="flex gap-1">
+                        <input type="text" id="certNumber" value="MDI/MIN/2026/001" 
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-xs font-mono font-semibold">
+                        <button type="button" id="genCertNoBtn" class="px-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 rounded-xl transition" title="Auto-generate random number">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-slate-100">
+
+            <!-- 6. Head of School -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="space-y-1.5">
+                    <label for="headName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Head of School</label>
+                    <input type="text" id="headName" value="Ustadh Ibrahim Musa" 
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm font-medium">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="headTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Title / Designation</label>
+                    <input type="text" id="headTitle" value="Head of School" 
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                </div>
+            </div>
+
+            <!-- 6b. Coordinator -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="space-y-1.5">
+                    <label for="coordName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Coordinator Name</label>
+                    <input type="text" id="coordName" value="Mallam Yusuf Bello" 
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm font-medium">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="coordTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Coordinator Title</label>
+                    <input type="text" id="coordTitle" value="Program Coordinator" 
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                </div>
+            </div>
+
+            <!-- 7. Head Signature Upload or Draw -->
+            <div class="space-y-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Head of School Signature</label>
+                <div class="flex items-center gap-2">
+                    <label class="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-slate-50 hover:bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer transition text-xs font-medium text-slate-700">
+                        <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        <span>Upload Image</span>
+                        <input type="file" id="sigInput" accept="image/*" class="hidden">
+                    </label>
+                    <button type="button" id="openDrawModalBtn" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-medium transition flex items-center gap-1.5">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Draw
+                    </button>
+                    <button type="button" id="clearSigBtn" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs transition" title="Clear signature">
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- 7b. Coordinator Signature Upload -->
+            <div class="space-y-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Coordinator Signature</label>
+                <div class="flex items-center gap-2">
+                    <label class="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-slate-50 hover:bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer transition text-xs font-medium text-slate-700">
+                        <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        <span>Upload Image</span>
+                        <input type="file" id="coordSigInput" accept="image/*" class="hidden">
+                    </label>
+                    <button type="button" id="clearCoordSigBtn" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs transition" title="Clear coordinator signature">
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- 8. QR Code Info Toggle -->
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                        <i data-lucide="qr-code" class="w-4 h-4 text-emerald-600"></i>
+                        Automatic QR Verification
+                    </span>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full">Active</span>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-snug">
+                    Encodes participant name, school, skill, date, and certificate number automatically for instant verification.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="p-4 border-t border-slate-200 bg-slate-50 shrink-0 space-y-2">
+            <button type="button" id="downloadPdfBtn" class="w-full py-3 px-4 bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-semibold rounded-xl shadow-md shadow-emerald-700/20 flex items-center justify-center gap-2 transition">
+                <i data-lucide="download" class="w-5 h-5"></i>
+                <span id="downloadPdfText">Download PDF (A4 Landscape)</span>
+            </button>
+            <button type="button" id="printBtn" class="w-full py-2.5 px-4 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold rounded-xl flex items-center justify-center gap-2 transition text-sm">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>Print</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- RIGHT MAIN AREA: LIVE CERTIFICATE PREVIEW -->
+    <main id="previewViewport" class="print-container flex-1 p-4 sm:p-6 flex items-center justify-center overflow-hidden bg-slate-200/70 w-full h-[65vh] sm:h-[75vh] lg:h-screen">
+        <!-- Responsive wrapper whose dimensions match the scaled A4 canvas -->
+        <div id="previewScaleWrapper" class="relative flex items-center justify-center shrink-0 overflow-hidden">
+            <!-- INTERNATIONAL STANDARD A4 LANDSCAPE CERTIFICATE CANVAS (LaserJet B&W Optimized) -->
+            <div id="certificateCanvas" class="certificate-canvas rounded-sm flex flex-col justify-between bg-white relative shrink-0 origin-center">
+                <!-- Braided Wavy Ribbon & Dots Monochrome Border -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1123 794" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Repeating horizontal braided wave unit with alternating dots -->
+                        <g id="braidUnitH">
+                            <path d="M0 16 C 32 0, 64 0, 96 16 C 128 32, 160 32, 192 16" stroke="#222222" stroke-width="5.2" stroke-linecap="round" />
+                            <path d="M0 16 C 32 32, 64 32, 96 16 C 128 0, 160 0, 192 16" stroke="#333333" stroke-width="3.6" stroke-linecap="round" />
+                            <path d="M0 10 C 32 24, 64 24, 96 10 C 128 -4, 160 -4, 192 10" stroke="#111111" stroke-width="1.3" stroke-linecap="round" opacity="0.8" />
+                            <circle cx="48" cy="2" r="3.6" fill="#222222" />
+                            <circle cx="144" cy="30" r="3.6" fill="#222222" />
+                        </g>
+                        <!-- Repeating vertical braided wave unit with alternating dots -->
+                        <g id="braidUnitV">
+                            <path d="M16 0 C 0 32, 0 64, 16 96 C 32 128, 32 160, 16 192" stroke="#222222" stroke-width="5.2" stroke-linecap="round" />
+                            <path d="M16 0 C 32 32, 32 64, 16 96 C 0 128, 0 160, 16 192" stroke="#333333" stroke-width="3.6" stroke-linecap="round" />
+                            <path d="M10 0 C 24 32, 24 64, 10 96 C -4 128, -4 160, 10 192" stroke="#111111" stroke-width="1.3" stroke-linecap="round" opacity="0.8" />
+                            <circle cx="2" cy="48" r="3.6" fill="#222222" />
+                            <circle cx="30" cy="144" r="3.6" fill="#222222" />
+                        </g>
+                    </defs>
+
+                    <!-- Top Braided Border -->
+                    <g transform="translate(82, 22)">
+                        <use href="#braidUnitH" x="0" y="0" />
+                        <use href="#braidUnitH" x="192" y="0" />
+                        <use href="#braidUnitH" x="384" y="0" />
+                        <use href="#braidUnitH" x="576" y="0" />
+                        <use href="#braidUnitH" x="768" y="0" />
+                    </g>
+
+                    <!-- Bottom Braided Border -->
+                    <g transform="translate(82, 740)">
+                        <use href="#braidUnitH" x="0" y="0" />
+                        <use href="#braidUnitH" x="192" y="0" />
+                        <use href="#braidUnitH" x="384" y="0" />
+                        <use href="#braidUnitH" x="576" y="0" />
+                        <use href="#braidUnitH" x="768" y="0" />
+                    </g>
+
+                    <!-- Left Braided Border -->
+                    <g transform="translate(22, 82)">
+                        <use href="#braidUnitV" x="0" y="0" />
+                        <use href="#braidUnitV" x="0" y="192" />
+                        <use href="#braidUnitV" x="0" y="384" />
+                        <use href="#braidUnitV" x="0" y="438" />
+                    </g>
+
+                    <!-- Right Braided Border -->
+                    <g transform="translate(1069, 82)">
+                        <use href="#braidUnitV" x="0" y="0" />
+                        <use href="#braidUnitV" x="0" y="192" />
+                        <use href="#braidUnitV" x="0" y="384" />
+                        <use href="#braidUnitV" x="0" y="438" />
+                    </g>
+
+                    <!-- Mitered Corner Accents -->
+                    <path d="M24 88 L 24 24 L 88 24" stroke="#222222" stroke-width="3.6" stroke-linejoin="miter" />
+                    <path d="M38 88 L 38 38 L 88 38" stroke="#222222" stroke-width="2.2" stroke-linejoin="miter" />
+                    <circle cx="54" cy="54" r="3" fill="#222222" />
+
+                    <path d="M1035 24 L 1099 24 L 1099 88" stroke="#222222" stroke-width="3.6" stroke-linejoin="miter" />
+                    <path d="M1035 38 L 1085 38 L 1085 88" stroke="#222222" stroke-width="2.2" stroke-linejoin="miter" />
+                    <circle cx="1069" cy="54" r="3" fill="#222222" />
+
+                    <path d="M24 706 L 24 770 L 88 770" stroke="#222222" stroke-width="3.6" stroke-linejoin="miter" />
+                    <path d="M38 706 L 38 756 L 88 756" stroke="#222222" stroke-width="2.2" stroke-linejoin="miter" />
+                    <circle cx="54" cy="740" r="3" fill="#222222" />
+
+                    <path d="M1035 770 L 1099 770 L 1099 706" stroke="#222222" stroke-width="3.6" stroke-linejoin="miter" />
+                    <path d="M1035 756 L 1085 756 L 1085 706" stroke="#222222" stroke-width="2.2" stroke-linejoin="miter" />
+                    <circle cx="1069" cy="740" r="3" fill="#222222" />
+                </svg>
+
+                <div class="w-full h-full px-[86px] py-[70px] relative z-10 flex flex-col justify-between overflow-hidden box-border">
+                    
+                    <!-- Top-Right QR Verification & Certificate No. -->
+                    <div class="absolute top-[66px] right-[82px] flex flex-col items-center gap-1 z-20">
+                        <div class="p-2 border border-black/80 bg-white rounded-sm flex items-center justify-center shadow-sm">
+                            <div id="qrcode" class="w-[76px] h-[76px] flex items-center justify-center"></div>
+                        </div>
+                        <p class="text-[10px] font-mono font-bold text-black tracking-wider uppercase text-center leading-tight">
+                            NO: <span id="displayCertNumber">MDI/MIN/2026/001</span>
+                        </p>
+                    </div>
+
+                    <!-- Centered Logo & Monochrome Header -->
+                    <div class="text-center shrink-0 flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full flex items-center justify-center border-[1.5px] border-black/80 overflow-hidden mb-1.5">
+                            <img id="displayLogo" src="" alt="School Logo" class="w-full h-full object-contain p-1 hidden grayscale">
+                            <div id="defaultLogo" class="flex flex-col items-center justify-center text-black p-1 text-center">
+                                <svg class="w-8 h-8 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                </svg>
+                                <span class="text-[7px] font-extrabold tracking-widest uppercase">MDI MINNA</span>
+                            </div>
+                        </div>
+
+                        <p dir="rtl" class="font-arabic text-2xl font-bold text-black leading-snug">
+                            مركز الدراسات الإسلامية بحارة مركز بيوت المطار ولاية نيجر منا
+                        </p>
+                        <h2 class="text-[28px] font-serif-title font-bold text-black tracking-wide leading-tight uppercase mt-0.5">
+                            MARKAZUD DIRASATIL ISLAMIYYAH
+                        </h2>
+                        <p class="text-[13px] font-medium text-black/90 tracking-wide mt-1">
+                            <span class="font-bold">OFFICE:</span> No. AE5, Alhassan Abdulsalam Road, Old Airport Quarters, Minna, Niger State.
+                        </p>
+                        <p class="text-[16px] font-bold text-black tracking-[0.22em] uppercase mt-1">
+                            SKILLS ACQUISITION TRAINING PROGRAM
+                        </p>
+
+                        <!-- Classic Monochrome Divider -->
+                        <div class="w-80 flex items-center gap-2.5 mt-2">
+                            <div class="flex-1 h-[1.5px] bg-black"></div>
+                            <div class="w-2 h-2 rotate-45 bg-black"></div>
+                            <div class="flex-1 h-[1.5px] bg-black"></div>
+                        </div>
+                    </div>
+
+                    <!-- MAIN CERTIFICATE BODY -->
+                    <div class="text-center px-8 flex-1 flex flex-col items-center justify-center py-2 min-h-0">
+                        <h1 id="displayCertTitle" class="text-[54px] font-serif-title text-black tracking-wide leading-tight">
+                            Certificate of Training
+                        </h1>
+
+                        <p id="displayCertifyText" class="text-[13px] font-semibold text-black/80 tracking-[0.38em] uppercase mt-3">
+                            THIS IS TO CERTIFY THAT
+                        </p>
+
+                        <!-- Participant / Facilitator Name -->
+                        <div class="w-full max-w-3xl mt-2">
+                            <div id="displayParticipant" class="font-serif-title font-bold text-[52px] text-black pb-1 leading-tight tracking-wide capitalize">
+                                Abdulgafar Kasali
+                            </div>
+                            <div class="w-4/5 mx-auto h-[2px] bg-black mt-1"></div>
+                        </div>
+
+                        <!-- Completion / Appreciation Description -->
+                        <p class="text-[17px] text-black max-w-3xl leading-relaxed mt-4">
+                            <span id="displayActionPrefix">has successfully completed</span> 
+                            <strong id="displaySkill" class="uppercase font-extrabold text-black">TAILORING &amp; FASHION DESIGN SKILLS</strong>
+                            <span id="displayActionSuffix">Training</span> <span id="displayDesc">during the Skills Acquisition Training Program organized by Markazud Dirasatil Islamiyyah, Old Airport Quarters, Minna</span>
+                        </p>
+
+                        <!-- Date Issued -->
+                        <div class="mt-4 flex flex-col items-center">
+                            <span class="text-[11px] uppercase tracking-[0.28em] text-black/70 font-semibold">Issued On</span>
+                            <p id="displayDate" class="text-[15px] font-extrabold text-black tracking-widest uppercase mt-0.5">
+                                30TH DECEMBER, 2026
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FOOTER: HEAD OF SCHOOL | SEAL & QR IN MIDDLE | COORDINATOR -->
+                    <div class="pt-1 pb-1 grid grid-cols-3 items-end gap-4 shrink-0 relative">
+                        
+                        <!-- LEFT: Head of School Signature -->
+                        <div class="flex flex-col items-center justify-end">
+                            <div class="h-14 flex items-end justify-center w-full mb-1">
+                                <img id="displaySig" src="" alt="Head Signature" class="max-h-full max-w-[160px] object-contain hidden grayscale">
+                                <span id="defaultSigText" class="font-cursive text-3xl text-black/90 select-none pb-0.5">
+                                    Ibrahim Musa
+                                </span>
+                            </div>
+                            <div class="w-52 h-[1.5px] bg-black"></div>
+                            <p id="displayHeadName" class="text-[14px] font-bold text-black mt-1 text-center">
+                                Ustadh Ibrahim Musa
+                            </p>
+                            <p id="displayHeadTitle" class="text-[12px] font-medium text-black/80 text-center">
+                                Head of School
+                            </p>
+                        </div>
+
+                        <!-- MIDDLE: Official Seal (Single Seal with Full School Name) -->
+                        <div class="flex flex-col items-center justify-end">
+                            <svg class="w-[126px] h-[126px] text-black" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Official Seal">
+                                <!-- Outer serrated / rosette seal ring -->
+                                <circle cx="60" cy="60" r="55" stroke="#111111" stroke-width="2" stroke-dasharray="4 3" />
+                                <circle cx="60" cy="60" r="49" stroke="#111111" stroke-width="2.2" />
+                                <circle cx="60" cy="60" r="35" stroke="#111111" stroke-width="1.2" />
+                                <!-- Circular text paths -->
+                                <defs>
+                                    <path id="sealTopArc" d="M 16,60 A 44,44 0 1,1 104,60" />
+                                    <path id="sealBottomArc" d="M 16,60 A 44,44 0 0,0 104,60" />
+                                </defs>
+                                <text fill="#111111" font-size="6.2" font-weight="800" letter-spacing="0.35">
+                                    <textPath href="#sealTopArc" startOffset="50%" text-anchor="middle">MARKAZUD DIRASATIL ISLAMIYYAH</textPath>
+                                </text>
+                                <text fill="#111111" font-size="6.5" font-weight="700" letter-spacing="0.85">
+                                    <textPath href="#sealBottomArc" startOffset="50%" text-anchor="middle">MINNA • NIGER STATE</textPath>
+                                </text>
+                                <!-- Center standard emblem & OFFICIAL SEAL text -->
+                                <circle cx="60" cy="60" r="30" stroke="#111111" stroke-width="0.8" stroke-dasharray="2 2" />
+                                <polygon points="60,36 62.2,41.5 68,41.8 63.6,45.5 65,51.2 60,48 55,51.2 56.4,45.5 52,41.8 57.8,41.5" fill="#111111" />
+                                <text x="60" y="61" text-anchor="middle" fill="#111111" font-family="Playfair Display, serif" font-size="8.2" font-weight="700" letter-spacing="1.4">OFFICIAL</text>
+                                <line x1="40" y1="65.5" x2="80" y2="65.5" stroke="#111111" stroke-width="1.2" />
+                                <text x="60" y="75.5" text-anchor="middle" fill="#111111" font-size="7.2" font-weight="800" letter-spacing="1.8">SEAL</text>
+                                <!-- Decorative side dots -->
+                                <circle cx="16" cy="60" r="1.8" fill="#111111" />
+                                <circle cx="104" cy="60" r="1.8" fill="#111111" />
+                            </svg>
+                        </div>
+
+                        <!-- RIGHT: Coordinator Signature -->
+                        <div class="flex flex-col items-center justify-end">
+                            <div class="h-14 flex items-end justify-center w-full mb-1">
+                                <img id="displayCoordSig" src="" alt="Coordinator Signature" class="max-h-full max-w-[160px] object-contain hidden grayscale">
+                                <span id="defaultCoordSigText" class="font-cursive text-3xl text-black/90 select-none pb-0.5">
+                                    Yusuf Bello
+                                </span>
+                            </div>
+                            <div class="w-52 h-[1.5px] bg-black"></div>
+                            <p id="displayCoordName" class="text-[14px] font-bold text-black mt-1 text-center">
+                                Mallam Yusuf Bello
+                            </p>
+                            <p id="displayCoordTitle" class="text-[12px] font-medium text-black/80 text-center">
+                                Program Coordinator
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SIGNATURE DRAWING MODAL -->
+    <div id="drawModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <i data-lucide="pen-tool" class="w-4 h-4 text-emerald-600"></i>
+                    Draw Head of School Signature
+                </h3>
+                <button type="button" id="closeDrawModalBtn" class="text-slate-400 hover:text-slate-700 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div class="border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 overflow-hidden touch-none">
+                    <canvas id="sigCanvas" class="w-full h-44 cursor-crosshair block"></canvas>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-2 text-center">Use your mouse or finger to sign inside the box above.</p>
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-between items-center gap-2">
+                <button type="button" id="clearCanvasBtn" class="px-3.5 py-2 text-xs font-semibold text-slate-600 bg-white border border-slate-300 rounded-xl hover:bg-slate-100 transition">
+                    Clear
+                </button>
+                <div class="flex gap-2">
+                    <button type="button" id="cancelDrawBtn" class="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-xl transition">
+                        Cancel
+                    </button>
+                    <button type="button" id="saveSigBtn" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm transition">
+                        Use Signature
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons safely
+        try {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+        } catch (_) {}
+
+        // State for Certificate Mode
+        let currentMode = 'participant'; // 'participant' | 'facilitator'
+
+        // DOM Elements
+        const els = {
+            modeParticipantBtn: document.getElementById('modeParticipantBtn'),
+            modeFacilitatorBtn: document.getElementById('modeFacilitatorBtn'),
+            nameLabel: document.getElementById('nameLabel'),
+            skillLabel: document.getElementById('skillLabel'),
+            logoInput: document.getElementById('logoInput'),
+            resetLogoBtn: document.getElementById('resetLogoBtn'),
+            displayLogo: document.getElementById('displayLogo'),
+            defaultLogo: document.getElementById('defaultLogo'),
+            participantName: document.getElementById('participantName'),
+            skillName: document.getElementById('skillName'),
+            programDesc: document.getElementById('programDesc'),
+            certDate: document.getElementById('certDate'),
+            certNumber: document.getElementById('certNumber'),
+            genCertNoBtn: document.getElementById('genCertNoBtn'),
+            headName: document.getElementById('headName'),
+            headTitle: document.getElementById('headTitle'),
+            coordName: document.getElementById('coordName'),
+            coordTitle: document.getElementById('coordTitle'),
+            sigInput: document.getElementById('sigInput'),
+            clearSigBtn: document.getElementById('clearSigBtn'),
+            displaySig: document.getElementById('displaySig'),
+            defaultSigText: document.getElementById('defaultSigText'),
+            coordSigInput: document.getElementById('coordSigInput'),
+            clearCoordSigBtn: document.getElementById('clearCoordSigBtn'),
+            displayCoordSig: document.getElementById('displayCoordSig'),
+            defaultCoordSigText: document.getElementById('defaultCoordSigText'),
+            // Display targets
+            displayCertTitle: document.getElementById('displayCertTitle'),
+            displayCertifyText: document.getElementById('displayCertifyText'),
+            displayParticipant: document.getElementById('displayParticipant'),
+            displayActionPrefix: document.getElementById('displayActionPrefix'),
+            displaySkill: document.getElementById('displaySkill'),
+            displayActionSuffix: document.getElementById('displayActionSuffix'),
+            displayDesc: document.getElementById('displayDesc'),
+            displayDate: document.getElementById('displayDate'),
+            displayCertNumber: document.getElementById('displayCertNumber'),
+            displayHeadName: document.getElementById('displayHeadName'),
+            displayHeadTitle: document.getElementById('displayHeadTitle'),
+            displayCoordName: document.getElementById('displayCoordName'),
+            displayCoordTitle: document.getElementById('displayCoordTitle'),
+            qrcodeContainer: document.getElementById('qrcode'),
+            // Actions
+            downloadPdfBtn: document.getElementById('downloadPdfBtn'),
+            downloadPdfText: document.getElementById('downloadPdfText'),
+            printBtn: document.getElementById('printBtn'),
+            certificateCanvas: document.getElementById('certificateCanvas'),
+            // Modal
+            drawModal: document.getElementById('drawModal'),
+            openDrawModalBtn: document.getElementById('openDrawModalBtn'),
+            closeDrawModalBtn: document.getElementById('closeDrawModalBtn'),
+            cancelDrawBtn: document.getElementById('cancelDrawBtn'),
+            clearCanvasBtn: document.getElementById('clearCanvasBtn'),
+            saveSigBtn: document.getElementById('saveSigBtn'),
+            sigCanvas: document.getElementById('sigCanvas')
+        };
+
+        // QR Code Generator (High error correction for reliable scanning)
+        // QR Code Generator (Balanced density for fast, reliable phone camera scanning)
+        let qrTimer = null;
+        function updateQRCode() {
+            clearTimeout(qrTimer);
+            qrTimer = setTimeout(() => {
+                if (!els.qrcodeContainer || !window.QRCode) return;
+                try {
+                    els.qrcodeContainer.innerHTML = '';
+                    const payload = [
+                        'MDI MINNA CERT',
+                        `No: ${els.certNumber.value.trim() || 'MDI/MIN/2026/001'}`,
+                        `Name: ${els.participantName.value.trim() || 'Recipient'}`,
+                        `Skill: ${els.skillName.value.trim() || 'Training'}`,
+                        `Date: ${els.certDate.value.trim() || 'Date Issued'}`
+                    ].join('\n');
+
+                    new QRCode(els.qrcodeContainer, {
+                        text: payload,
+                        width: 76,
+                        height: 76,
+                        colorDark: '#000000',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                } catch (e) {
+                    console.error('QR generation failed:', e);
+                }
+            }, 120);
+        }
+
+        // Helper: Update all text previews
+        function syncPreview() {
+            els.displayParticipant.textContent = els.participantName.value || 'Recipient Name';
+            els.displaySkill.textContent = els.skillName.value || 'SKILL TRAINING';
+            els.displayDesc.textContent = els.programDesc.value || '';
+            els.displayDate.textContent = els.certDate.value || 'DATE ISSUED';
+            els.displayCertNumber.textContent = els.certNumber.value || 'MDI/MIN/2026/001';
+            els.displayHeadName.textContent = els.headName.value || 'Head of School';
+            els.displayHeadTitle.textContent = els.headTitle.value || 'Head of School';
+            els.displayCoordName.textContent = els.coordName.value || 'Coordinator';
+            els.displayCoordTitle.textContent = els.coordTitle.value || 'Program Coordinator';
+
+            // Update default cursive signature text if no image is shown
+            const headClean = (els.headName.value || 'Head').replace(/^(Ustadh|Ustaz|Mallam|Dr\.|Prof\.|Mr\.|Mrs\.|Alh\.)\s+/i, '');
+            els.defaultSigText.textContent = headClean;
+            const coordClean = (els.coordName.value || 'Coordinator').replace(/^(Ustadh|Ustaz|Mallam|Dr\.|Prof\.|Mr\.|Mrs\.|Alh\.)\s+/i, '');
+            els.defaultCoordSigText.textContent = coordClean;
+
+            updateQRCode();
+        }
+
+        // Switch between Participant & Facilitator modes
+        function setMode(mode) {
+            currentMode = mode;
+            if (mode === 'participant') {
+                els.modeParticipantBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition bg-emerald-700 text-white shadow-sm';
+                els.modeFacilitatorBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-white/60';
+                els.nameLabel.textContent = 'Name of Participant';
+                els.skillLabel.textContent = 'Skill / Training Completed';
+                els.displayCertTitle.textContent = 'Certificate of Training';
+                els.displayCertifyText.textContent = 'THIS IS TO CERTIFY THAT';
+                els.displayActionPrefix.textContent = 'has successfully completed';
+                els.displayActionSuffix.textContent = 'Training';
+            } else {
+                els.modeFacilitatorBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition bg-emerald-700 text-white shadow-sm';
+                els.modeParticipantBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-white/60';
+                els.nameLabel.textContent = 'Name of Facilitator';
+                els.skillLabel.textContent = 'Area / Skill Facilitated';
+                els.displayCertTitle.textContent = 'Certificate of Appreciation';
+                els.displayCertifyText.textContent = 'PROUDLY PRESENTED TO';
+                els.displayActionPrefix.textContent = 'in recognition of valuable contribution as a Facilitator in';
+                els.displayActionSuffix.textContent = 'Sessions';
+            }
+            updateQRCode();
+        }
+
+        els.modeParticipantBtn.addEventListener('click', () => setMode('participant'));
+        els.modeFacilitatorBtn.addEventListener('click', () => setMode('facilitator'));
+
+        // Helper: Bind image file upload to preview img + fallback element
+        function bindImageUpload(inputEl, imgEl, fallbackEl, clearBtnEl) {
+            if (!inputEl || !imgEl) return;
+            inputEl.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    imgEl.src = ev.target.result;
+                    imgEl.classList.remove('hidden');
+                    if (fallbackEl) fallbackEl.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            });
+            if (clearBtnEl) {
+                clearBtnEl.addEventListener('click', () => {
+                    inputEl.value = '';
+                    imgEl.src = '';
+                    imgEl.classList.add('hidden');
+                    if (fallbackEl) fallbackEl.classList.remove('hidden');
+                });
+            }
+        }
+
+        // Logo & Signature Uploads / Resets
+        bindImageUpload(els.logoInput, els.displayLogo, els.defaultLogo, els.resetLogoBtn);
+        bindImageUpload(els.sigInput, els.displaySig, els.defaultSigText, els.clearSigBtn);
+        bindImageUpload(els.coordSigInput, els.displayCoordSig, els.defaultCoordSigText, els.clearCoordSigBtn);
+
+        // Random Certificate Number Generator
+        if (els.genCertNoBtn) {
+            els.genCertNoBtn.addEventListener('click', () => {
+                const year = new Date().getFullYear();
+                const rand = String(Math.floor(100 + Math.random() * 900));
+                els.certNumber.value = `MDI/MIN/${year}/${rand}`;
+                syncPreview();
+            });
+        }
+
+        // Live input listeners
+        [
+            els.participantName, els.skillName, els.programDesc,
+            els.certDate, els.certNumber, els.headName,
+            els.headTitle, els.coordName, els.coordTitle
+        ].forEach(input => {
+            input.addEventListener('input', syncPreview);
+        });
+
+        // Print Button (True A4 Landscape via dedicated print window with fallback)
+        els.printBtn.addEventListener('click', () => {
+            const clone = els.certificateCanvas.cloneNode(true);
+            clone.style.transform = 'none';
+            clone.style.margin = '0';
+            clone.style.boxShadow = 'none';
+            clone.style.borderRadius = '0';
+
+            // Copy QR code canvas into an image so it prints crisply
+            const origQrCanvas = els.qrcodeContainer.querySelector('canvas');
+            const cloneQrContainer = clone.querySelector('#qrcode');
+            if (origQrCanvas && cloneQrContainer) {
+                cloneQrContainer.innerHTML = '';
+                const qrImg = document.createElement('img');
+                qrImg.src = origQrCanvas.toDataURL('image/png');
+                qrImg.style.width = '76px';
+                qrImg.style.height = '76px';
+                qrImg.style.display = 'block';
+                cloneQrContainer.appendChild(qrImg);
+            }
+
+            const printWin = window.open('', '_blank', 'width=1123,height=794');
+            if (printWin) {
+                const headHTML = document.head.innerHTML;
+                printWin.document.open();
+                printWin.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+${headHTML}
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+  }
+  .certificate-canvas {
+    position: relative !important;
+    transform: none !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    min-width: 297mm !important;
+    min-height: 210mm !important;
+    max-width: 297mm !important;
+    max-height: 210mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+</style>
+</head>
+<body>${clone.outerHTML}</body>
+</html>`);
+                printWin.document.close();
+                printWin.onload = () => {
+                    setTimeout(() => {
+                        printWin.focus();
+                        printWin.print();
+                    }, 300);
+                };
+            } else {
+                // Fallback if popups are blocked
+                const wrapper = document.getElementById('previewScaleWrapper');
+                const canvas = els.certificateCanvas;
+                const prevTransform = canvas.style.transform;
+                const prevWrapperW = wrapper ? wrapper.style.width : '';
+                const prevWrapperH = wrapper ? wrapper.style.height : '';
+
+                canvas.style.transform = 'none';
+                if (wrapper) {
+                    wrapper.style.width = '1123px';
+                    wrapper.style.height = '794px';
+                }
+
+                const restore = () => {
+                    canvas.style.transform = prevTransform;
+                    if (wrapper) {
+                        wrapper.style.width = prevWrapperW;
+                        wrapper.style.height = prevWrapperH;
+                    }
+                    fitCertificatePreview();
+                    window.removeEventListener('afterprint', restore);
+                };
+                window.addEventListener('afterprint', restore);
+                window.focus();
+                window.print();
+                setTimeout(restore, 1000);
+            }
+        });
+
+        // Direct PDF Download via html2pdf.js (Uses an off-screen clone so the preview never jumps or clips)
+        els.downloadPdfBtn.addEventListener('click', () => {
+            if (!window.html2pdf) {
+                window.print();
+                return;
+            }
+            const originalText = els.downloadPdfText.textContent;
+            els.downloadPdfText.textContent = 'Generating PDF...';
+            els.downloadPdfBtn.disabled = true;
+
+            // Create an off-screen container at exact native A4 Landscape resolution (1123 x 794 px)
+            const offscreenHost = document.createElement('div');
+            offscreenHost.style.position = 'fixed';
+            offscreenHost.style.left = '0';
+            offscreenHost.style.top = '0';
+            offscreenHost.style.width = '1123px';
+            offscreenHost.style.height = '794px';
+            offscreenHost.style.overflow = 'hidden';
+            offscreenHost.style.background = '#ffffff';
+            offscreenHost.style.opacity = '1';
+            offscreenHost.style.pointerEvents = 'none';
+            offscreenHost.style.zIndex = '-9999';
+            offscreenHost.style.margin = '0';
+            offscreenHost.style.padding = '0';
+
+            // Prevent scrollbars from appearing during PDF generation
+            const prevBodyOverflow = document.body.style.overflow;
+            const prevHtmlOverflow = document.documentElement.style.overflow;
+            document.body.style.overflow = 'hidden';
+            document.documentElement.style.overflow = 'hidden';
+
+            // Clone the certificate without any preview scaling or transitions
+            const clone = els.certificateCanvas.cloneNode(true);
+            clone.style.transform = 'none';
+            clone.style.transition = 'none';
+            clone.style.margin = '0';
+            clone.style.padding = '0';
+            clone.style.boxShadow = 'none';
+            clone.style.borderRadius = '0';
+            clone.style.position = 'relative';
+            clone.style.left = '0';
+            clone.style.top = '0';
+            clone.style.display = 'flex';
+            clone.style.flexDirection = 'column';
+            clone.style.boxSizing = 'border-box';
+            clone.style.width = '1123px';
+            clone.style.height = '794px';
+            clone.style.minWidth = '1123px';
+            clone.style.minHeight = '794px';
+            clone.style.maxWidth = '1123px';
+            clone.style.maxHeight = '794px';
+            clone.style.overflow = 'hidden';
+
+            // Ensure QR canvas/image inside the clone is properly copied
+            const origQrCanvas = els.qrcodeContainer.querySelector('canvas');
+            const cloneQrContainer = clone.querySelector('#qrcode');
+            if (origQrCanvas && cloneQrContainer) {
+                cloneQrContainer.innerHTML = '';
+                const qrImg = document.createElement('img');
+                qrImg.src = origQrCanvas.toDataURL('image/png');
+                qrImg.style.width = '76px';
+                qrImg.style.height = '76px';
+                qrImg.style.display = 'block';
+                cloneQrContainer.appendChild(qrImg);
+            }
+
+            offscreenHost.appendChild(clone);
+            document.body.appendChild(offscreenHost);
+
+            const cleanup = () => {
+                if (offscreenHost.parentNode) {
+                    offscreenHost.parentNode.removeChild(offscreenHost);
+                }
+                document.body.style.overflow = prevBodyOverflow;
+                document.documentElement.style.overflow = prevHtmlOverflow;
+                els.downloadPdfText.textContent = originalText;
+                els.downloadPdfBtn.disabled = false;
+            };
+
+            const safeName = (els.participantName.value.trim() || 'Certificate').replace(/[^a-z0-9]/gi, '_');
+            const opt = {
+                margin: [0, 0, 0, 0],
+                filename: `MDI_${currentMode}_${safeName}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    backgroundColor: '#ffffff',
+                    width: 1123,
+                    height: 794,
+                    windowWidth: 1123,
+                    windowHeight: 794,
+                    x: 0,
+                    y: 0,
+                    scrollX: 0,
+                    scrollY: 0
+                },
+                jsPDF: {
+                    unit: 'mm',
+                    format: 'a4',
+                    orientation: 'landscape',
+                    compress: true
+                },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            requestAnimationFrame(() => {
+                try {
+                    const pdfJob = html2pdf().set(opt).from(offscreenHost).save();
+                    if (pdfJob && typeof pdfJob.then === 'function') {
+                        pdfJob.then(cleanup).catch((err) => {
+                            console.error('PDF export error:', err);
+                            cleanup();
+                        });
+                    } else {
+                        setTimeout(cleanup, 1000);
+                    }
+                } catch (err) {
+                    console.error('PDF export error:', err);
+                    cleanup();
+                }
+            });
+        });
+
+        // Signature Drawing Canvas Logic
+        const ctx = els.sigCanvas.getContext('2d');
+        let isDrawing = false;
+
+        function resizeSigCanvas() {
+            const rect = els.sigCanvas.getBoundingClientRect();
+            els.sigCanvas.width = rect.width || 380;
+            els.sigCanvas.height = rect.height || 176;
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#000000';
+        }
+
+        function getPos(e) {
+            const rect = els.sigCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            e.preventDefault();
+        }
+
+        function moveDraw(e) {
+            if (!isDrawing) return;
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            e.preventDefault();
+        }
+
+        function endDraw() {
+            isDrawing = false;
+            ctx.closePath();
+        }
+
+        els.sigCanvas.addEventListener('mousedown', startDraw);
+        els.sigCanvas.addEventListener('mousemove', moveDraw);
+        window.addEventListener('mouseup', endDraw);
+        els.sigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+        els.sigCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+        els.sigCanvas.addEventListener('touchend', endDraw);
+
+        function openModal() {
+            els.drawModal.classList.remove('hidden');
+            els.drawModal.classList.add('flex');
+            setTimeout(resizeSigCanvas, 50);
+        }
+
+        function closeModal() {
+            els.drawModal.classList.add('hidden');
+            els.drawModal.classList.remove('flex');
+        }
+
+        els.openDrawModalBtn.addEventListener('click', openModal);
+        els.closeDrawModalBtn.addEventListener('click', closeModal);
+        els.cancelDrawBtn.addEventListener('click', closeModal);
+        els.clearCanvasBtn.addEventListener('click', () => {
+            ctx.clearRect(0, 0, els.sigCanvas.width, els.sigCanvas.height);
+        });
+        els.saveSigBtn.addEventListener('click', () => {
+            const dataUrl = els.sigCanvas.toDataURL('image/png');
+            els.displaySig.src = dataUrl;
+            els.displaySig.classList.remove('hidden');
+            els.defaultSigText.classList.add('hidden');
+            closeModal();
+        });
+
+        // Initial render
+        syncPreview();
+
+        // Dynamically scale the exact A4 Landscape canvas (1123 x 794) to fit fully inside the preview viewport
+        function fitCertificatePreview() {
+            const viewport = document.getElementById('previewViewport');
+            const wrapper = document.getElementById('previewScaleWrapper');
+            const canvas = els.certificateCanvas;
+            if (!viewport || !wrapper || !canvas) return;
+
+            const certW = 1123; // 297mm at 96dpi
+            const certH = 794;  // 210mm at 96dpi
+            const padX = window.innerWidth < 640 ? 24 : 48;
+            const padY = window.innerWidth < 640 ? 24 : 48;
+
+            const availW = Math.max(100, viewport.clientWidth - padX);
+            const availH = Math.max(100, viewport.clientHeight - padY);
+            const scale = Math.min(availW / certW, availH / certH);
+
+            canvas.style.transform = `scale(${scale})`;
+            wrapper.style.width = `${Math.floor(certW * scale)}px`;
+            wrapper.style.height = `${Math.floor(certH * scale)}px`;
+        }
+
+        // Automatically re-fit whenever the preview container or window resizes
+        const previewViewportEl = document.getElementById('previewViewport');
+        if (window.ResizeObserver && previewViewportEl) {
+            const ro = new ResizeObserver(() => fitCertificatePreview());
+            ro.observe(previewViewportEl);
+        }
+
+        window.addEventListener('resize', fitCertificatePreview);
+        window.addEventListener('load', fitCertificatePreview);
+        fitCertificatePreview();
+    </script>
+</body>
+</html>
